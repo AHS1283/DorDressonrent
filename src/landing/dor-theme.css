@@ -1,0 +1,35 @@
+/* =========================================================
+   DOR THEME - taken from dordressonrent.com (HomePage.css)
+   Import this ONCE before Hero.css and EnquiryForm.css
+========================================================= */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+/* .dor-page.dor-page = higher specificity, so it beats any old --dor-* values */
+:root,
+.dor-page.dor-page {
+  /* surfaces (site light theme) */
+  --dor-bg: #F3EFEA;          /* page background */
+  --dor-surface: #FFFFFF;     /* cards */
+  --dor-peach: #F0DED3;       /* icon circles / soft fills */
+  --dor-sand: #D5BCAC;        /* "How it works" cards */
+  --dor-line: #E4D9D3;        /* borders */
+
+  /* brand */
+  --dor-mocha: #997860;       /* main buttons / cards on site */
+  --dor-mocha-deep: #7A5F4C;  /* hover / small coloured text */
+  --dor-saffron: #D9904E;     /* light-theme accent */
+  --dor-gold: #C9A66B;        /* luxury gold (dark-theme accent) */
+  --dor-dark: #2C2B30;        /* site dark / header */
+
+  /* text */
+  --dor-ink: #1C1C1E;
+  --dor-ink-soft: #3A3A3C;
+  --dor-muted: #6E6A66;
+
+  /* legacy names used in Hero.css */
+  --dor-wine: var(--dor-mocha-deep);
+
+  /* fonts */
+  --dor-font: 'Cinzel', Georgia, serif;
+  --dor-body: 'Inter', system-ui, sans-serif;
+}

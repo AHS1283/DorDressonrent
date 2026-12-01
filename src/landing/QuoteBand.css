@@ -1,0 +1,25 @@
+/* =========================================================
+   Quote band — themed to dordressonrent.com
+========================================================= */
+
+.dor-quote-band {
+    background: var(--dor-peach);
+    text-align: center;
+    padding: 82px 20px;
+    background-image: radial-gradient(rgba(153, 120, 96, .12) 1px, transparent 1px);
+    background-size: 15px 15px
+}
+
+.dor-quote-band h2 {
+    font-size: clamp(28px, 3.6vw, 44px);
+    line-height: 1.2;
+    margin: 17px 0;
+    color: var(--dor-ink)
+}
+
+.dor-quote-band>p { color: var(--dor-ink-soft) }
+
+@media (max-width: 760px) {
+    .dor-page .dor-quote-band { padding: 55px 7% }
+    .dor-page .dor-quote-band .dor-kicker { font-size: 10px }
+}

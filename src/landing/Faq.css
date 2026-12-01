@@ -1,0 +1,63 @@
+/* =========================================================
+   FAQ — themed to dordressonrent.com
+========================================================= */
+
+.dor-faq {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 10%;
+    background: var(--dor-surface)
+}
+
+.dor-faq .dor-section-heading { display: block; margin: 0 }
+.dor-faq .dor-section-heading>p { margin-top: 20px }
+
+.dor-faq-list { border-top: 1px solid var(--dor-line) }
+.dor-faq-item { border-bottom: 1px solid var(--dor-line) }
+
+.dor-faq-item button {
+    width: 100%;
+    border: 0;
+    background: none;
+    padding: 22px 0;
+    display: flex;
+    justify-content: space-between;
+    text-align: left;
+    font: 600 16px var(--dor-font);
+    color: var(--dor-ink);
+    cursor: pointer;
+    transition: color .25s ease
+}
+.dor-page .dor-faq-item button { font-size: 18px }
+.dor-faq-item button:hover { color: var(--dor-mocha-deep) }
+.dor-faq-item button b { font: 20px var(--dor-font); color: var(--dor-mocha) }
+
+.dor-faq-item.open button { color: var(--dor-mocha-deep) }
+
+.dor-faq-item p {
+    color: var(--dor-muted);
+    max-width: 550px;
+    margin: 0 35px 22px 0;
+    animation: rise .25s ease
+}
+
+@media (max-width: 760px) {
+    .dor-page .dor-faq {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+        padding: 56px 7%
+    }
+
+    .dor-page .dor-faq .dor-section-heading { margin-bottom: 23px }
+    .dor-page .dor-faq .dor-section-heading>p { margin-top: 13px }
+
+    .dor-page .dor-faq-item button {
+        width: 100%;
+        gap: 12px;
+        text-align: left;
+        font-size: 16px;
+        line-height: 1.35;
+        padding: 17px 0
+    }
+}

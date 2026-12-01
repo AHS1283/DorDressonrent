@@ -1,0 +1,415 @@
+/* =========================================================
+   DOR COLLECTIONS — themed to dordressonrent.com
+========================================================= */
+
+.dor-page .dor-collections {
+  padding: 92px 7.5%;
+  background: var(--dor-surface);
+}
+
+.dor-page .dor-collection-group {
+  width: 100%;
+}
+
+.dor-page .dor-men-group {
+  margin-top: 90px;
+  padding-top: 75px;
+  border-top: 1px solid var(--dor-line);
+}
+
+/* Section Heading */
+
+.dor-page .dor-collection-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 35px;
+  margin-bottom: 38px;
+}
+
+.dor-page .dor-collection-heading .dor-kicker {
+  display: inline-block;
+  margin-bottom: 15px;
+}
+
+.dor-page .dor-collection-heading h2 {
+  margin: 0;
+}
+
+.dor-page .dor-collection-heading h2 em {
+  color: var(--dor-mocha);
+  font-style: normal;
+  font-weight: 600;
+}
+
+.dor-page .dor-collection-heading > p {
+  max-width: 390px;
+  margin: 0 0 5px;
+  color: var(--dor-muted);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* Four Collection Cards */
+
+.dor-page .dor-arches {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.dor-page .dor-arch {
+  position: relative;
+  display: block;
+  min-width: 0;
+  aspect-ratio: 3 / 4.5;
+  overflow: hidden;
+  border-radius: 200px 200px 6px 6px;
+  background: var(--dor-peach);
+  color: #fff;
+  isolation: isolate;
+  text-decoration: none;
+  box-shadow: 0 14px 34px rgba(44, 43, 48, 0.12);
+}
+
+.dor-page .dor-arch-img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  display: block;
+  background-size: cover;
+  background-position: center 25%;
+  background-repeat: no-repeat;
+  transition: transform 0.8s cubic-bezier(.2, .8, .2, 1);
+}
+
+.dor-page .dor-arch::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    rgba(28, 28, 30, 0.02) 25%,
+    rgba(28, 28, 30, 0.2) 48%,
+    rgba(28, 28, 30, 0.88) 100%
+  );
+}
+
+.dor-page .dor-arch:hover .dor-arch-img {
+  transform: scale(1.07);
+}
+
+/* Card Number */
+
+.dor-page .dor-arch-no {
+  position: absolute;
+  top: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  color: #fff;
+}
+
+/* Card Content */
+
+.dor-page .dor-arch-body {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0 16px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.dor-page .dor-arch-edit {
+  font-size: 12px;
+  letter-spacing: 1.4px;
+  font-weight: 700;
+  color: var(--dor-gold-soft);
+}
+
+.dor-page .dor-arch-body h3 {
+  margin: 8px 0 6px;
+  font-size: clamp(17px, 1.6vw, 24px);
+  line-height: 1.2;
+  font-weight: 600;
+  color: #fff;
+}
+
+.dor-page .dor-arch-items {
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* Explore Button */
+
+.dor-page .dor-arch-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 9px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.dor-page .dor-arch:hover .dor-arch-cta {
+  background: var(--dor-mocha);
+  border-color: var(--dor-mocha);
+  color: #fff;
+}
+
+/* Collection Footnote */
+
+.dor-page .dor-collection-footnote {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 65px;
+  padding: 22px 25px;
+  background: var(--dor-peach);
+  border-radius: 12px;
+}
+
+.dor-page .dor-collection-footnote > span {
+  font-size: 25px;
+  color: var(--dor-gold);
+}
+
+.dor-page .dor-collection-footnote p {
+  flex: 1;
+  margin: 0;
+  line-height: 1.55;
+  color: var(--dor-ink-soft);
+}
+
+.dor-page .dor-collection-footnote p strong {
+  color: var(--dor-mocha-deep);
+}
+
+.dor-page .dor-collection-footnote > a {
+  white-space: nowrap;
+  color: var(--dor-mocha-deep);
+  font-size: 14px;
+  font-weight: 700;
+  border-bottom: 1px solid var(--dor-mocha);
+  padding-bottom: 5px;
+  text-decoration: none;
+}
+
+/* Tablet */
+
+@media (max-width: 1000px) {
+  .dor-page .dor-collections {
+    padding-left: 6%;
+    padding-right: 6%;
+  }
+
+  .dor-page .dor-arches {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .dor-page .dor-arch-body h3 {
+    font-size: 22px;
+  }
+
+  .dor-page .dor-men-group {
+    margin-top: 70px;
+    padding-top: 60px;
+  }
+}
+
+/* Mobile - Swipeable Cards */
+
+@media (max-width: 760px) {
+  .dor-page .dor-collections {
+    padding: 58px 7% 60px;
+  }
+
+  .dor-page .dor-collection-heading {
+    display: block;
+    margin-bottom: 24px;
+  }
+
+  .dor-page .dor-collection-heading .dor-kicker {
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+  }
+
+  .dor-page .dor-collection-heading h2 {
+    font-size: clamp(28px, 8vw, 38px);
+    line-height: 1.12;
+  }
+
+  .dor-page .dor-collection-heading > p {
+    margin-top: 14px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .dor-page .dor-arches {
+    display: grid;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 76%;
+    gap: 14px;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    margin: 0 -7%;
+    padding: 0 7% 12px;
+
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 7%;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .dor-page .dor-arches::-webkit-scrollbar {
+    display: none;
+  }
+
+  .dor-page .dor-arch {
+    aspect-ratio: 3 / 4.4;
+    border-radius: 150px 150px 6px 6px;
+    scroll-snap-align: start;
+  }
+
+  .dor-page .dor-arch-no {
+    top: 20px;
+    width: 34px;
+    height: 34px;
+    font-size: 13px;
+  }
+
+  .dor-page .dor-arch-body {
+    padding: 0 15px 20px;
+  }
+
+  .dor-page .dor-arch-body h3 {
+    font-size: 22px;
+  }
+
+  .dor-page .dor-arch-items {
+    font-size: 12px;
+  }
+
+  .dor-page .dor-collection-group {
+    width: 100%;
+  }
+
+  .dor-page .dor-men-group {
+    margin-top: 55px;
+    padding-top: 50px;
+  }
+
+  .dor-page .dor-collection-footnote {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    padding: 17px;
+    gap: 10px;
+    margin-top: 40px;
+  }
+
+  .dor-page .dor-collection-footnote > span {
+    font-size: 21px;
+  }
+
+  .dor-page .dor-collection-footnote p {
+    flex: 1 1 calc(100% - 35px);
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  .dor-page .dor-collection-footnote > a {
+    margin-left: 31px;
+  }
+}
+
+/* Small Mobile */
+
+@media (max-width: 380px) {
+  .dor-page .dor-arches {
+    grid-auto-columns: 82%;
+  }
+
+  .dor-page .dor-arch-body h3 {
+    font-size: 20px;
+  }
+
+  .dor-page .dor-arch-edit {
+    font-size: 10px;
+  }
+
+  .dor-page .dor-men-group {
+    margin-top: 45px;
+    padding-top: 40px;
+  }
+}
+
+/* Firebase collection images */
+
+.dor-page .dor-arch-img {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  overflow: hidden;
+}
+
+.dor-page .dor-arch-img img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center 25%;
+  transition: transform 0.8s cubic-bezier(.2, .8, .2, 1);
+}
+
+.dor-page .dor-arch:hover .dor-arch-img img {
+  transform: scale(1.08);
+}
+
+.dor-page .dor-arch-placeholder {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  color: var(--dor-muted);
+  font-size: 13px;
+  background: var(--dor-peach);
+}
+
+.dor-page .dor-collection-status {
+  padding: 30px 15px;
+  text-align: center;
+  color: var(--dor-muted);
+  font-size: 14px;
+}
+
+.dor-page .dor-collection-error {
+  margin-bottom: 25px;
+  padding: 14px 18px;
+  border-radius: 8px;
+  background: #fff0ed;
+  color: #a83224;
+  font-size: 14px;
+}

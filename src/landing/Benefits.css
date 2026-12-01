@@ -1,0 +1,810 @@
+
+/* =========================================================
+   DOR BENEFITS + HOW IT WORKS
+   Premium Fashion Editorial Design
+========================================================= */
+
+.dor-benefits {
+  position: relative;
+  width: 100%;
+  padding: 100px 7%;
+  overflow: hidden;
+  background: var(--dor-bg);
+  box-sizing: border-box;
+}
+
+.dor-benefits-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* =========================================================
+   SECTION HEADING
+========================================================= */
+
+.dor-benefits-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 35px;
+  margin-bottom: 48px;
+}
+
+.dor-benefits-heading-copy {
+  max-width: 720px;
+}
+
+.dor-benefits-heading .dor-kicker {
+  display: block;
+  color: var(--dor-mocha-deep);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  margin-bottom: 17px;
+}
+
+.dor-benefits-heading h2 {
+  color: var(--dor-ink);
+  font-family: var(--dor-font);
+  font-size: clamp(38px, 4.5vw, 58px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -1.5px;
+  margin: 0;
+}
+
+.dor-benefits-heading h2 em {
+  color: var(--dor-mocha);
+  font-weight: 400;
+}
+
+.dor-benefits-intro {
+  width: 275px;
+  flex-shrink: 0;
+  padding: 5px 0 5px 20px;
+  border-left: 1px solid var(--dor-sand);
+}
+
+.dor-benefits-intro-mark {
+  display: block;
+  color: var(--dor-gold);
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.dor-benefits-intro p {
+  color: var(--dor-muted);
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* =========================================================
+   BENEFITS - IMAGE CARDS
+========================================================= */
+
+.dor-benefit-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.dor-benefit {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid rgba(153, 120, 96, 0.12);
+  border-radius: 18px;
+  box-shadow: 0 8px 28px rgba(66, 47, 35, 0.07);
+  transition: transform 0.45s ease, box-shadow 0.45s ease;
+}
+
+.dor-benefit:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 18px 40px rgba(66, 47, 35, 0.13);
+}
+
+.dor-benefit-image {
+  position: relative;
+  height: 350px;
+  overflow: hidden;
+  background: #e9ddd2;
+  border-radius: 17px 17px 0 0;
+}
+
+.dor-benefit-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.9s ease;
+}
+
+.dor-benefit:hover .dor-benefit-image img {
+  transform: scale(1.08);
+}
+
+.dor-benefit-image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(30, 20, 15, 0.22),
+    transparent 35%,
+    transparent 70%,
+    rgba(30, 20, 15, 0.15)
+  );
+  pointer-events: none;
+}
+
+.dor-benefit-image-number {
+  position: absolute;
+  z-index: 2;
+  top: 18px;
+  left: 19px;
+  color: #fff;
+  font-family: var(--dor-font);
+  font-size: 18px;
+  letter-spacing: 2px;
+}
+
+.dor-benefit-image-icon {
+  position: absolute;
+  z-index: 2;
+  right: 18px;
+  top: 17px;
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  color: white;
+  font-size: 19px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(7px);
+}
+
+.dor-benefit-content {
+  position: relative;
+  padding: 25px 25px 29px;
+  min-height: 125px;
+  background: #fff;
+}
+
+.dor-benefit h3 {
+  color: var(--dor-ink);
+  font-family: var(--dor-font);
+  font-size: 25px;
+  font-weight: 500;
+  line-height: 1.3;
+  margin: 0 0 10px;
+}
+
+.dor-page .dor-benefit h3 {
+  font-size: 25px;
+}
+
+.dor-benefit p {
+  color: var(--dor-muted);
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+.dor-benefit-bottom-line {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--dor-mocha),
+    var(--dor-gold),
+    transparent
+  );
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s ease;
+}
+
+.dor-benefit:hover .dor-benefit-bottom-line {
+  transform: scaleX(1);
+}
+
+/* =========================================================
+   HOW IT WORKS - EDITORIAL TIMELINE
+========================================================= */
+
+.dor-journey {
+  position: relative;
+  margin-top: 100px;
+  padding: 58px 55px 30px;
+  overflow: hidden;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #f4e9df, #ead9ca);
+  border: 1px solid rgba(153, 120, 96, 0.18);
+  box-shadow: 0 12px 35px rgba(66, 47, 35, 0.06);
+  box-sizing: border-box;
+}
+
+.dor-journey::before {
+  content: "";
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  right: -160px;
+  top: -220px;
+  border-radius: 50%;
+  border: 1px solid rgba(153, 120, 96, 0.15);
+  box-shadow:
+    0 0 0 35px rgba(153, 120, 96, 0.04),
+    0 0 0 70px rgba(153, 120, 96, 0.025);
+  pointer-events: none;
+}
+
+/* Journey heading */
+
+.dor-journey-heading {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 55px;
+}
+
+.dor-journey-eyebrow {
+  display: block;
+  color: #98765e;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  margin-bottom: 13px;
+}
+
+.dor-journey-heading h3 {
+  color: #382b25;
+  font-family: var(--dor-font);
+  font-size: clamp(29px, 3vw, 39px);
+  font-weight: 400;
+  line-height: 1.25;
+  margin: 0;
+}
+
+.dor-journey-heading h3 em {
+  color: #9b765b;
+  font-weight: 400;
+}
+
+.dor-journey-subtitle {
+  color: #786b61;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 12px 0 0;
+}
+
+.dor-journey-decoration {
+  color: #b18b6b;
+  font-size: 42px;
+  opacity: 0.8;
+}
+
+/* =========================================================
+   TIMELINE
+========================================================= */
+
+.dor-timeline {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 35px;
+}
+
+.dor-timeline::before {
+  content: "";
+  position: absolute;
+  top: 34px;
+  left: 15%;
+  right: 15%;
+  height: 1px;
+  background: rgba(153, 120, 96, 0.38);
+}
+
+.dor-timeline-step {
+  position: relative;
+  min-width: 0;
+  padding-top: 75px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Big timeline number */
+
+.dor-timeline-number {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  width: 68px;
+  height: 68px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fffaf5;
+  border: 1px solid rgba(153, 120, 96, 0.4);
+  color: #98765e;
+  font-family: var(--dor-font);
+  font-size: 23px;
+  box-shadow: 0 5px 18px rgba(66, 47, 35, 0.07);
+  transition: all 0.35s ease;
+}
+
+.dor-timeline-step:hover .dor-timeline-number {
+  color: #fff;
+  background: #98765e;
+  transform: scale(1.07);
+}
+
+/* Timeline image */
+
+.dor-timeline-image {
+  position: relative;
+  width: 100%;
+  height: 230px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #d8c5b5;
+}
+
+.dor-timeline-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.8s ease;
+}
+
+.dor-timeline-step:hover .dor-timeline-image img {
+  transform: scale(1.07);
+}
+
+.dor-timeline-tag {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 8px 12px;
+  color: #fff;
+  background: rgba(50, 35, 27, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(7px);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  border-radius: 30px;
+}
+
+/* Timeline content */
+
+.dor-timeline-content {
+  padding: 23px 5px 5px;
+}
+
+.dor-timeline-label {
+  display: block;
+  color: #98765e;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.dor-timeline-content h4 {
+  color: #3d2e26;
+  font-family: var(--dor-font);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.3;
+  margin: 0 0 10px;
+}
+
+.dor-timeline-content p {
+  color: #786b61;
+  font-size: 12px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* Connector arrow */
+
+.dor-timeline-connector {
+  position: absolute;
+  top: 26px;
+  right: -27px;
+  width: 13px;
+  height: 13px;
+  border-top: 1px solid #98765e;
+  border-right: 1px solid #98765e;
+  transform: rotate(45deg);
+}
+
+/* =========================================================
+   JOURNEY FOOTER
+========================================================= */
+
+.dor-journey-footer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 22px;
+  margin-top: 38px;
+  border-top: 1px solid rgba(153, 120, 96, 0.22);
+}
+
+.dor-journey-footer > span:first-child {
+  color: #98765e;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.dor-journey-footer-star {
+  color: #a98565;
+  font-size: 20px;
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1000px) {
+  .dor-benefits {
+    padding: 75px 5%;
+  }
+
+  .dor-benefit-grid {
+    gap: 16px;
+  }
+
+  .dor-benefit-image {
+    height: 270px;
+  }
+
+  .dor-benefit-content {
+    padding: 21px 17px 24px;
+  }
+
+  .dor-page .dor-benefit h3,
+  .dor-benefit h3 {
+    font-size: 21px;
+  }
+
+  .dor-journey {
+    padding: 42px 28px 25px;
+    margin-top: 75px;
+  }
+
+  .dor-timeline {
+    gap: 20px;
+  }
+
+  .dor-timeline-image {
+    height: 185px;
+  }
+
+  .dor-timeline-content h4 {
+    font-size: 20px;
+  }
+
+  .dor-timeline-connector {
+    right: -18px;
+  }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 760px) {
+  .dor-page .dor-benefits.dor-section,
+  .dor-benefits {
+    padding: 60px 5%;
+  }
+
+  .dor-benefits-heading {
+    display: block;
+    margin-bottom: 30px;
+  }
+
+  .dor-benefits-heading .dor-kicker {
+    font-size: 9px;
+    letter-spacing: 1.7px;
+    margin-bottom: 13px;
+  }
+
+  .dor-benefits-heading h2 {
+    font-size: clamp(34px, 9vw, 44px);
+    letter-spacing: -0.8px;
+  }
+
+  .dor-benefits-intro {
+    width: auto;
+    max-width: 390px;
+    margin-top: 20px;
+    padding-left: 15px;
+  }
+
+  .dor-benefits-intro p {
+    font-size: 12px;
+  }
+
+  /* Benefits horizontal cards */
+
+  .dor-benefit-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .dor-benefit {
+    display: grid;
+    grid-template-columns: 40% minmax(0, 1fr);
+    align-items: stretch;
+    min-height: 165px;
+    border-radius: 16px;
+  }
+
+  .dor-benefit:hover {
+    transform: translateY(-3px);
+  }
+
+  .dor-benefit-image {
+    height: 100%;
+    min-height: 165px;
+    border-radius: 15px 0 0 15px;
+  }
+
+  .dor-benefit-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 0;
+    padding: 16px 17px;
+  }
+
+  .dor-benefit h3,
+  .dor-page .dor-benefit h3 {
+    font-size: 19px;
+    margin-bottom: 7px;
+  }
+
+  .dor-benefit p {
+    font-size: 11px;
+    line-height: 1.7;
+  }
+
+  .dor-benefit-image-number {
+    top: 10px;
+    left: 10px;
+    font-size: 13px;
+  }
+
+  .dor-benefit-image-icon {
+    width: 28px;
+    height: 28px;
+    right: 9px;
+    top: 9px;
+    font-size: 14px;
+  }
+
+  /* Journey */
+
+  .dor-journey {
+    margin-top: 55px;
+    padding: 30px 17px 19px;
+    border-radius: 18px;
+  }
+
+  .dor-journey-heading {
+    margin-bottom: 35px;
+  }
+
+  .dor-journey-heading h3 {
+    font-size: 27px;
+  }
+
+  .dor-journey-subtitle {
+    font-size: 12px;
+  }
+
+  .dor-journey-decoration {
+    font-size: 29px;
+  }
+
+  /* Timeline becomes vertical */
+
+  .dor-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding-left: 9px;
+  }
+
+  .dor-timeline::before {
+    top: 20px;
+    bottom: 25px;
+    left: 31px;
+    right: auto;
+    width: 1px;
+    height: auto;
+  }
+
+  .dor-timeline-step {
+    display: grid;
+    grid-template-columns: 62px minmax(0, 1fr);
+    column-gap: 13px;
+    padding: 0 0 32px;
+    min-height: 145px;
+  }
+
+  .dor-timeline-number {
+    position: relative;
+    top: auto;
+    left: auto;
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    width: 46px;
+    height: 46px;
+    font-size: 16px;
+    margin-top: 4px;
+  }
+
+  .dor-timeline-image {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    height: 145px;
+    border-radius: 13px;
+  }
+
+  .dor-timeline-content {
+    grid-column: 2;
+    grid-row: 3;
+    padding: 14px 2px 0;
+  }
+
+  .dor-timeline-content h4 {
+    font-size: 20px;
+    margin-bottom: 6px;
+  }
+
+  .dor-timeline-content p {
+    font-size: 11px;
+    line-height: 1.7;
+  }
+
+  .dor-timeline-label {
+    font-size: 8px;
+    margin-bottom: 6px;
+  }
+
+  .dor-timeline-connector {
+    display: none;
+  }
+
+  .dor-timeline-step:last-child {
+    padding-bottom: 0;
+  }
+
+  .dor-timeline-tag {
+    right: 8px;
+    bottom: 8px;
+    font-size: 7px;
+    padding: 6px 9px;
+  }
+
+  .dor-journey-footer {
+    margin-top: 25px;
+    padding-top: 16px;
+  }
+
+  .dor-journey-footer > span:first-child {
+    font-size: 8px;
+    letter-spacing: 1.3px;
+  }
+}
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 380px) {
+  .dor-benefits {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .dor-benefit {
+    grid-template-columns: 37% minmax(0, 1fr);
+    min-height: 150px;
+    border-radius: 13px;
+  }
+
+  .dor-benefit-image {
+    min-height: 150px;
+    border-radius: 12px 0 0 12px;
+  }
+
+  .dor-benefit-content {
+    padding: 12px;
+  }
+
+  .dor-benefit h3 {
+    font-size: 17px;
+  }
+
+  .dor-benefit p {
+    font-size: 10px;
+  }
+
+  .dor-journey {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .dor-timeline {
+    padding-left: 4px;
+  }
+
+  .dor-timeline::before {
+    left: 26px;
+  }
+
+  .dor-timeline-step {
+    grid-template-columns: 51px minmax(0, 1fr);
+    column-gap: 9px;
+  }
+
+  .dor-timeline-number {
+    width: 42px;
+    height: 42px;
+    font-size: 15px;
+  }
+
+  .dor-timeline-image {
+    height: 130px;
+  }
+
+  .dor-timeline-content h4 {
+    font-size: 18px;
+  }
+
+  .dor-timeline-content p {
+    font-size: 10px;
+  }
+}
+
+/* =========================================================
+   ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .dor-benefit,
+  .dor-benefit-image img,
+  .dor-timeline-number,
+  .dor-timeline-image img {
+    transition: none !important;
+  }
+
+  .dor-benefit:hover,
+  .dor-timeline-step:hover .dor-timeline-number {
+    transform: none;
+  }
+}

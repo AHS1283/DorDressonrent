@@ -1,0 +1,97 @@
+/* src/styles/Footer.css
+   Self-contained: does not depend on .home-page, so it renders correctly
+   on every route (blog, download-app, terms, etc.). */
+
+.site-footer {
+  --f-bg: #2C2B30;
+  --f-text: #D6D6D6;
+  --f-heading: #C9A66B;
+  --f-accent: #C9A66B;
+  --f-border: rgba(255, 255, 255, 0.08);
+
+  background-color: var(--f-bg);
+  color: var(--f-text);
+  border-top: 1px solid var(--f-border);
+  padding: 3rem 1rem 1.5rem;
+  margin-top: 2rem;
+  position: relative;
+  z-index: 20;
+}
+
+.site-footer--light {
+  --f-bg: #F7F7F8;
+  --f-text: #3A3A3C;
+  --f-heading: #1C1C1E;
+  --f-accent: #997860;
+  --f-border: #E5E5E7;
+}
+
+.site-footer__grid {
+  max-width: 1280px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+@media (min-width: 768px) {
+  .site-footer__grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+.site-footer__heading {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--f-heading);
+  margin: 0 0 1rem;
+}
+
+.site-footer__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.site-footer__item {
+  display: flex;
+  align-items: center;
+  font-size: 0.875rem;
+}
+.site-footer__item--top { align-items: flex-start; }
+.site-footer__item--top .site-footer__icon { margin-top: 0.25rem; }
+.site-footer__icon { margin-right: 0.5rem; flex-shrink: 0; }
+.site-footer__address { font-style: normal; }
+
+.site-footer__link {
+  color: var(--f-text);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.site-footer__link:hover { color: var(--f-accent); }
+
+/* Social row (always visible — the header's .social-links is hidden on mobile) */
+.site-footer__social {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 0.75rem;
+  color: var(--f-text);
+}
+.site-footer__social a {
+  color: inherit;
+  display: inline-flex;
+  transition: transform 0.2s ease-out;
+}
+.site-footer__social a:hover { transform: scale(1.2); }
+
+.site-footer .icon-instagram { color: #E1306C; }
+.site-footer .icon-facebook  { color: #1877F2; }
+.site-footer .icon-whatsapp  { color: #25D366; }
+
+.site-footer__copyright {
+  text-align: center;
+  font-size: 0.875rem;
+  margin-top: 2.5rem;
+  color: var(--f-text);
+}

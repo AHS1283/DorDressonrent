@@ -1,0 +1,733 @@
+/* =========================================================
+   Download App Page
+   Light theme (default): cream / white with brown accent
+   Dark theme: charcoal with gold accent
+   (Footer styles now live in Footer.css)
+   ========================================================= */
+
+.download-page {
+  min-height: 100vh;
+}
+
+/* ---------- Hero ---------- */
+.dl-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 2rem 1rem 3rem;
+}
+
+.dl-hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+@media (min-width: 992px) {
+  .dl-hero-inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+}
+
+/* Glowing background orbs */
+.dl-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.35;
+  pointer-events: none;
+  z-index: 1;
+  animation: dlOrb 14s ease-in-out infinite alternate;
+}
+.dl-orb-1 { width: 340px; height: 340px; background: #C9A66B; top: -80px; left: -80px; }
+.dl-orb-2 { width: 300px; height: 300px; background: #997860; bottom: -60px; right: 8%; animation-delay: -4s; }
+.dl-orb-3 { width: 220px; height: 220px; background: #E8AE6F; top: 35%; left: 45%; animation-delay: -8s; opacity: 0.2; }
+
+@keyframes dlOrb {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(40px, 30px) scale(1.15); }
+}
+
+.dl-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  background: rgba(201, 166, 107, 0.12);
+  border: 1px solid rgba(201, 166, 107, 0.35);
+}
+
+.dl-title {
+  margin: 1.25rem 0 1rem;
+  font-size: clamp(2.1rem, 5.5vw, 3.6rem);
+  line-height: 1.12;
+  font-weight: 800;
+  color: var(--color-light);
+}
+.dl-title span {
+  background: linear-gradient(90deg, #C9A66B, #E8AE6F, #C9A66B);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: dlShine 4s linear infinite;
+}
+@keyframes dlShine {
+  to { background-position: 200% center; }
+}
+
+.dl-subtitle {
+  max-width: 520px;
+  margin-bottom: 1.75rem;
+  line-height: 1.75;
+  color: var(--color-light);
+  opacity: 0.9;
+}
+
+.dl-hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 1.25rem;
+  font-size: 0.9rem;
+  color: var(--color-light);
+  opacity: 0.8;
+}
+.dl-hint svg { color: var(--color-accent); flex-shrink: 0; }
+
+/* ---------- Store buttons ---------- */
+.download-store-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.store-download-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 220px;
+  padding: 0.8rem 1.5rem;
+  border-radius: 14px;
+  text-align: left;
+  text-decoration: none;
+  background: var(--color-accent);
+  color: var(--color-dark) !important;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+.store-download-btn small {
+  display: block;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  opacity: 0.8;
+}
+.store-download-btn strong {
+  display: block;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+.store-download-btn:hover {
+  background: var(--color-soft);
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 14px 30px rgba(201, 166, 107, 0.4);
+}
+
+.store-download-btn.is-recommended {
+  animation: dlRing 2.2s ease-in-out infinite;
+}
+@keyframes dlRing {
+  0%, 100% { box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25), 0 0 0 0 rgba(201, 166, 107, 0.55); }
+  50% { box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25), 0 0 0 10px rgba(201, 166, 107, 0); }
+}
+
+.dl-recommended-badge {
+  position: absolute;
+  top: -11px;
+  right: 12px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: #1C1C1E;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+/* =========================================================
+   TWO CROSSED PHONES (right side of the hero on desktop,
+   shown FIRST on tablet / mobile)
+
+   Layers per phone:
+   .dl-device       -> position + static rotation (the cross)
+   .dl-phone-float  -> floating animation
+   .dl-phone        -> mouse parallax tilt
+
+   Both phones are 230px wide and are centered around the middle of the stage:
+   back  spans  -190px .. +40px   (up and to the left, leaning left)
+   front spans   -50px .. +180px  (down and to the right, leaning right)
+   so about 90px (40%) of them overlap and they form an X.
+   ========================================================= */
+.dl-phone-stage {
+  --mx: 0;
+  --my: 0;
+  position: relative;
+  min-height: 650px;
+  perspective: 1100px;
+}
+
+/* Slowly rotating dashed ring behind the phones */
+.dl-stage-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 420px;
+  height: 420px;
+  margin: -210px 0 0 -210px;
+  border-radius: 50%;
+  border: 2px dashed var(--color-accent);
+  opacity: 0.35;
+  pointer-events: none;
+  animation: dlSpin 40s linear infinite;
+}
+@keyframes dlSpin {
+  to { transform: rotate(360deg); }
+}
+
+.dl-device {
+  position: absolute;
+  left: 50%;
+  width: 230px;
+  height: 470px;
+}
+.dl-device-back {
+  top: 20px;
+  margin-left: -190px;
+  z-index: 1;
+  transform: rotate(-14deg);
+}
+.dl-device-front {
+  top: 120px;
+  margin-left: -50px;
+  z-index: 2;
+  transform: rotate(10deg);
+}
+
+.dl-phone-float {
+  width: 100%;
+  height: 100%;
+  animation: dlFloat 6s ease-in-out infinite;
+}
+.dl-float-slow {
+  animation-duration: 7.5s;
+  animation-delay: -3s;
+}
+@keyframes dlFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
+.dl-phone {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 9px;
+  border-radius: 36px;
+  background: linear-gradient(145deg, #4a494f, #141317);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45), inset 0 0 0 2px rgba(255, 255, 255, 0.08);
+  transform-style: preserve-3d;
+  transform: rotateY(calc(var(--mx) * 14deg)) rotateX(calc(var(--my) * -14deg));
+  transition: transform 0.15s ease-out;
+}
+/* The back phone leans the opposite way for a depth effect */
+.dl-device-back .dl-phone {
+  transform: rotateY(calc(var(--mx) * -9deg)) rotateX(calc(var(--my) * 9deg));
+}
+
+.dl-phone-notch {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  z-index: 3;
+  width: 62px;
+  height: 17px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: #0b0b0d;
+}
+
+/* Screen: screenshots fill it and crossfade */
+.dl-phone-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #1b1b1e;
+}
+.dl-shot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 0.9s ease, transform 3.5s ease;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.dl-shot.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.dl-shot-dots {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  gap: 5px;
+  padding: 4px 8px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.35);
+}
+.dl-shot-dots span {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.5);
+  transition: width 0.3s ease, background 0.3s ease;
+}
+.dl-shot-dots span.is-active {
+  width: 14px;
+  background: #ffffff;
+}
+
+/* Floating chips around the phones */
+.dl-chip {
+  position: absolute;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--color-light);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+  animation: dlFloat 5s ease-in-out infinite;
+}
+.dl-chip svg { color: var(--color-accent); }
+.dl-chip-1 { top: 4%; right: 6%; }
+.dl-chip-2 { top: 50%; left: 0; animation-delay: -1.5s; }
+.dl-chip-3 { bottom: 3%; right: 8%; animation-delay: -3s; }
+
+/* ---------- Marquee ---------- */
+.dl-marquee {
+  overflow: hidden;
+  padding: 1rem 0;
+  border-block: 1px solid rgba(201, 166, 107, 0.25);
+  background: rgba(201, 166, 107, 0.07);
+}
+.dl-marquee-track {
+  display: flex;
+  gap: 2.5rem;
+  width: max-content;
+  animation: dlMarquee 30s linear infinite;
+}
+.dl-marquee-track span {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  color: var(--color-light);
+}
+.dl-marquee-track em {
+  margin-left: 2.5rem;
+  font-style: normal;
+  color: var(--color-accent);
+}
+@keyframes dlMarquee {
+  to { transform: translateX(-50%); }
+}
+
+/* ---------- Sections ---------- */
+.dl-section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 4rem 1rem 0;
+}
+.dl-section-title {
+  text-align: center;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 800;
+  color: var(--color-light);
+  margin-bottom: 0.75rem;
+}
+.dl-section-sub {
+  max-width: 560px;
+  margin: 0 auto 2.5rem;
+  text-align: center;
+  line-height: 1.7;
+  color: var(--color-light);
+  opacity: 0.85;
+}
+
+/* Feature cards */
+.dl-feature-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+@media (min-width: 640px) {
+  .dl-feature-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 992px) {
+  .dl-feature-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+.dl-feature-card {
+  padding: 1.75rem 1.25rem;
+  border-radius: 20px;
+  text-align: center;
+  background: linear-gradient(145deg, #2C2B30, #232226);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: var(--shadow-md);
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+.dl-feature-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(201, 166, 107, 0.5);
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.35), 0 0 24px rgba(201, 166, 107, 0.25);
+}
+.dl-feature-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  margin-bottom: 1rem;
+  border-radius: 50%;
+  color: var(--color-dark);
+  background: var(--color-accent);
+  transition: transform 0.35s ease;
+}
+.dl-feature-card:hover .dl-feature-icon {
+  transform: rotate(10deg) scale(1.12);
+}
+.dl-feature-card h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--color-light);
+}
+.dl-feature-card p {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--color-light);
+  opacity: 0.85;
+}
+
+/* Steps */
+.dl-steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+@media (min-width: 768px) {
+  .dl-steps { grid-template-columns: repeat(3, 1fr); }
+  .dl-steps::before {
+    content: "";
+    position: absolute;
+    top: 27px;
+    left: 16%;
+    right: 16%;
+    height: 2px;
+    background: repeating-linear-gradient(90deg, var(--color-accent) 0 8px, transparent 8px 16px);
+    opacity: 0.6;
+  }
+}
+.dl-step {
+  position: relative;
+  text-align: center;
+  padding: 0 1rem;
+}
+.dl-step-number {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 1rem;
+  border-radius: 50%;
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--color-dark);
+  background: var(--color-accent);
+  box-shadow: 0 0 0 6px rgba(201, 166, 107, 0.2);
+}
+.dl-step h3 {
+  margin-bottom: 0.4rem;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--color-light);
+}
+.dl-step p {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--color-light);
+  opacity: 0.85;
+}
+
+/* Final CTA */
+.dl-cta {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 4rem;
+  padding: 3rem 1.5rem;
+  border-radius: 26px;
+  text-align: center;
+  background:
+    radial-gradient(80% 140% at 50% 0%, rgba(255, 229, 191, 0.16) 0%, transparent 70%),
+    radial-gradient(80% 140% at 85% 100%, rgba(163, 120, 70, 0.16) 0%, transparent 70%),
+    linear-gradient(145deg, #2C2B30, #232226);
+  border: 1px solid rgba(201, 166, 107, 0.3);
+  box-shadow: var(--shadow-lg);
+}
+.dl-cta h2 {
+  margin-bottom: 0.6rem;
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  font-weight: 800;
+  color: var(--color-light);
+}
+.dl-cta p {
+  margin-bottom: 1.75rem;
+  color: var(--color-light);
+  opacity: 0.85;
+}
+.dl-cta .download-store-buttons {
+  justify-content: center;
+}
+
+/* ---------- Reveal on scroll ---------- */
+.dl-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--d, 0ms);
+}
+.dl-reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* =========================================================
+   LIGHT THEME (white / cream + brown accent)
+   Matches the home page light theme
+   ========================================================= */
+.home-page.light-theme .dl-orb-1 { background: #E8AE6F; opacity: 0.28; }
+.home-page.light-theme .dl-orb-2 { background: #C9A66B; opacity: 0.25; }
+.home-page.light-theme .dl-orb-3 { background: #997860; opacity: 0.14; }
+
+.home-page.light-theme .dl-badge {
+  color: #997860;
+  background: rgba(153, 120, 96, 0.1);
+  border-color: rgba(153, 120, 96, 0.35);
+}
+
+.home-page.light-theme .dl-title span {
+  background: linear-gradient(90deg, #997860, #D9904E, #997860);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.home-page.light-theme .dl-hint svg,
+.home-page.light-theme .dl-chip svg {
+  color: #997860;
+}
+
+/* Store buttons */
+.home-page.light-theme .store-download-btn {
+  background: #997860;
+  color: #ffffff !important;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
+}
+.home-page.light-theme .store-download-btn:hover {
+  background: #997860;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+}
+.home-page.light-theme .store-download-btn.is-recommended {
+  animation: dlRingLight 2.2s ease-in-out infinite;
+}
+@keyframes dlRingLight {
+  0%, 100% { box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15), 0 0 0 0 rgba(153, 120, 96, 0.5); }
+  50% { box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15), 0 0 0 10px rgba(153, 120, 96, 0); }
+}
+
+/* Phones in light mode */
+.home-page.light-theme .dl-stage-ring {
+  border-color: #997860;
+  opacity: 0.3;
+}
+.home-page.light-theme .dl-phone {
+  background: linear-gradient(145deg, #e9e4de, #bdb6ae);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.22), inset 0 0 0 2px rgba(255, 255, 255, 0.6);
+}
+.home-page.light-theme .dl-phone-notch {
+  background: #1C1C1E;
+}
+.home-page.light-theme .dl-phone-screen {
+  background: #F3EFEA;
+}
+
+/* Floating chips */
+.home-page.light-theme .dl-chip {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(0, 0, 0, 0.08);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1);
+}
+
+/* Marquee */
+.home-page.light-theme .dl-marquee {
+  border-color: rgba(153, 120, 96, 0.3);
+  background: rgba(153, 120, 96, 0.08);
+}
+.home-page.light-theme .dl-marquee-track em {
+  color: #997860;
+}
+
+/* Feature cards */
+.home-page.light-theme .dl-feature-card {
+  background: #FFFFFF;
+  border: 1px solid #DCDCDC;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+.home-page.light-theme .dl-feature-card:hover {
+  border-color: #997860;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.12);
+}
+.home-page.light-theme .dl-feature-icon,
+.home-page.light-theme .dl-step-number {
+  background: #997860;
+  color: #ffffff;
+}
+.home-page.light-theme .dl-step-number {
+  box-shadow: 0 0 0 6px rgba(153, 120, 96, 0.18);
+}
+.home-page.light-theme .dl-steps::before {
+  background: repeating-linear-gradient(90deg, #997860 0 8px, transparent 8px 16px);
+}
+
+/* Final CTA */
+.home-page.light-theme .dl-cta {
+  background:
+    radial-gradient(80% 140% at 50% 0%, rgba(217, 144, 78, 0.14) 0%, transparent 70%),
+    radial-gradient(80% 140% at 85% 100%, rgba(153, 120, 96, 0.1) 0%, transparent 70%),
+    #FFFFFF;
+  border-color: #DCDCDC;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.1);
+}
+
+/* ---------- Tablet / Mobile ---------- */
+@media (max-width: 991px) {
+  /* Phone screens first, text after */
+  .dl-phone-stage { order: -1; }
+
+  .dl-hero-text { text-align: center; }
+  .dl-subtitle { margin-inline: auto; }
+  .download-store-buttons { justify-content: center; }
+  .dl-hint { justify-content: center; }
+}
+
+/* Small phones: same crossed layout, scaled down.
+   Phones are 170px wide:
+   back  spans  -140px .. +30px
+   front spans   -40px .. +130px
+   so 70px (about 41%) overlap, same X shape as desktop. */
+@media (max-width: 480px) {
+  .dl-phone-stage { min-height: 520px; }
+
+  .dl-stage-ring {
+    width: 300px;
+    height: 300px;
+    margin: -150px 0 0 -150px;
+  }
+
+  .dl-device {
+    width: 170px;
+    height: 350px;
+  }
+  .dl-device-back {
+    top: 14px;
+    margin-left: -140px;
+    transform: rotate(-13deg);
+  }
+  .dl-device-front {
+    top: 100px;
+    margin-left: -40px;
+    transform: rotate(9deg);
+  }
+
+  .dl-phone { padding: 7px; border-radius: 28px; }
+  .dl-phone-screen { border-radius: 22px; }
+  .dl-phone-notch { top: 12px; width: 48px; height: 13px; }
+
+  .store-download-btn { width: 100%; justify-content: center; }
+
+  .dl-chip-1 { top: 2%; right: -2px; }
+  .dl-chip-2 { top: 48%; left: -4px; }
+  .dl-chip-3 { bottom: 2%; right: 0; }
+}
+
+/* ---------- Accessibility: reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .dl-orb,
+  .dl-phone-float,
+  .dl-stage-ring,
+  .dl-chip,
+  .dl-marquee-track,
+  .dl-title span,
+  .store-download-btn.is-recommended {
+    animation: none !important;
+  }
+  .dl-shot {
+    transition: opacity 0.3s ease;
+    transform: none;
+  }
+  .dl-phone {
+    transition: none;
+    transform: none !important;
+  }
+  .dl-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

@@ -1,0 +1,193 @@
+/* =========================================================
+   DOR landing — shared base styles (themed to dordressonrent.com)
+========================================================= */
+
+:root,
+.dor-page.dor-page {
+    /* legacy tokens, now mapped to the DOR theme */
+    --dor-ink: #1C1C1E;
+    --dor-wine: #7A5F4C;
+    --dor-gold: #C9A66B;
+    --dor-cream: #F3EFEA;
+    --dor-paper: #FFFFFF;
+    --dor-muted: #6E6A66;
+    --dor-font: 'Cinzel', Georgia, serif;
+
+    /* theme tokens */
+    --dor-bg: #F3EFEA;
+    --dor-surface: #FFFFFF;
+    --dor-peach: #F0DED3;
+    --dor-sand: #D5BCAC;
+    --dor-line: #E4D9D3;
+    --dor-mocha: #997860;
+    --dor-mocha-deep: #7A5F4C;
+    --dor-saffron: #D9904E;
+    --dor-gold-soft: #D9B78C;
+    --dor-dark: #2C2B30;
+    --dor-ink-soft: #3A3A3C;
+    --dor-body: 'Inter', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box }
+html { scroll-behavior: smooth }
+body { margin: 0 }
+
+.dor-page {
+    color: var(--dor-ink);
+    background: var(--dor-bg);
+    overflow: hidden
+}
+
+/* One font for the whole page (same as the main site) */
+.dor-page,
+.dor-page * { font-family: var(--dor-font) !important }
+
+.dor-page a { color: inherit; text-decoration: none }
+
+/* Readable body copy size everywhere */
+.dor-page p,
+.dor-page small,
+.dor-page .dor-floating-note small,
+.dor-page .dor-section-heading>p,
+.dor-page .dor-benefit p,
+.dor-page .dor-quote-band>p,
+.dor-page .dor-lead-copy>p,
+.dor-page .dor-lead-form>p,
+.dor-page .dor-faq-item p,
+.dor-page .dor-review-author small,
+.dor-page .dor-contact-line small {
+    font-size: 16px !important;
+    line-height: 1.65
+}
+
+/* Brand name: coloured and bold, no underline */
+.dor-page .dor-brand {
+    color: var(--dor-mocha-deep);
+    font-weight: 700;
+    letter-spacing: .05em;
+    background: none;
+    text-decoration: none
+}
+.dor-page .dor-brand.on-dark { color: var(--dor-gold-soft) }
+
+/* ---------- Section + heading ---------- */
+.dor-section { padding: 105px 9% }
+
+.dor-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 30px;
+    margin-bottom: 45px
+}
+.dor-section-heading>p { color: var(--dor-muted); max-width: 330px; margin: 0 0 5px }
+
+.dor-kicker { font-weight: 700; color: var(--dor-mocha) }
+.dor-page .dor-kicker { font-size: 12px; letter-spacing: 1.6px }
+
+.dor-section h2,
+.dor-testimonial h2,
+.dor-lead-copy h2 {
+    font-size: clamp(30px, 3.6vw, 46px);
+    line-height: 1.15;
+    margin: 14px 0 0;
+    color: var(--dor-ink)
+}
+.dor-section h2,
+.dor-quote-band h2,
+.dor-testimonial h2,
+.dor-lead-copy h2 { letter-spacing: 0 }
+
+.dor-page .dor-section h2,
+.dor-page .dor-testimonial h2,
+.dor-page .dor-lead-copy h2,
+.dor-page .dor-quote-band h2 { font-weight: 600 }
+
+.dor-section h2 em,
+.dor-quote-band h2 em,
+.dor-testimonial h2 em,
+.dor-lead-copy h2 em { color: var(--dor-mocha); font-style: normal; font-weight: 600 }
+
+/* ---------- Buttons (hero button + form button) ---------- */
+.dor-page .dor-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 54px;
+    padding: 15px 26px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: .3px;
+    line-height: 1.2;
+    white-space: nowrap;
+    border: 1px solid var(--dor-mocha);
+    border-radius: 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform .25s, background .25s, box-shadow .25s
+}
+.dor-btn:hover { transform: translateY(-3px) }
+.dor-page .dor-btn span { margin-left: 0; font-size: 18px; line-height: 1 }
+
+.dor-page .dor-btn-dark {
+    background: var(--dor-mocha);
+    color: #fff !important;
+    box-shadow: 0 10px 25px rgba(153, 120, 96, .28)
+}
+.dor-page .dor-btn-dark:hover { background: var(--dor-mocha-deep); border-color: var(--dor-mocha-deep) }
+
+/* ---------- Keyframes ---------- */
+@keyframes rise {
+    from { opacity: 0; transform: translateY(18px) }
+    to { opacity: 1; transform: translateY(0) }
+}
+@keyframes fadeIn {
+    from { opacity: 0 }
+    to { opacity: 1 }
+}
+@keyframes float {
+    0%, 100% { transform: translateY(0) }
+    50% { transform: translateY(-10px) }
+}
+@keyframes marquee {
+    to { transform: translateX(-50%) }
+}
+@keyframes dorSpin {
+    to { transform: rotate(360deg) }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+    .dor-section { padding: 80px 6% }
+}
+
+@media (max-width: 760px) {
+    .dor-page { width: 100% }
+
+    .dor-page .dor-section-heading { display: block; margin-bottom: 23px }
+    .dor-page .dor-section-heading>p { margin-top: 13px; line-height: 1.55 }
+
+    .dor-page .dor-section h2,
+    .dor-page .dor-testimonial h2,
+    .dor-page .dor-lead-copy h2,
+    .dor-page .dor-quote-band h2 {
+        font-size: clamp(28px, 8vw, 36px);
+        line-height: 1.12
+    }
+
+    .dor-page .dor-btn { min-height: 50px; padding: 13px 20px; font-size: 15px }
+}
+
+@media (max-width: 380px) {
+    .dor-page .dor-btn { padding: 12px 14px; font-size: 14px; white-space: normal }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important
+    }
+}
