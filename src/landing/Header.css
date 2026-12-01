@@ -1,36 +1,74 @@
+
 /* =========================================================
-   Header — themed to dordressonrent.com
+   DOR HEADER — ALWAYS FIXED
+   Desktop / Tablet / Mobile Responsive
 ========================================================= */
 
-/* Top line */
+/* ==========================================
+   FIXED HEADER WRAPPER
+========================================== */
+
+.dor-header-fixed {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 99999;
+    background: var(--dor-surface);
+    isolation: isolate;
+}
+
+/* Topline */
+
 .dor-topline {
     height: 30px;
     background: var(--dor-dark);
     color: var(--dor-bg);
+
     display: flex;
     align-items: center;
     justify-content: space-between;
+
     padding: 0 6.2%;
     letter-spacing: 2px;
-    font-weight: 700
+    font-weight: 700;
 }
-.dor-page .dor-topline { font-size: 12px }
-.dor-topline span { opacity: .75 }
-.dor-topline strong { font-weight: 700; letter-spacing: 1.8px }
-.dor-page .dor-topline strong { color: var(--dor-gold) }
 
-/* Navbar */
+.dor-page .dor-topline {
+    font-size: 12px;
+}
+
+.dor-topline span {
+    opacity: .75;
+}
+
+.dor-topline strong {
+    font-weight: 700;
+    letter-spacing: 1.8px;
+}
+
+.dor-page .dor-topline strong {
+    color: var(--dor-gold);
+}
+
+/* ==========================================
+   NAVBAR
+========================================== */
+
 .dor-nav {
     height: 82px;
     padding: 0 6.2%;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 20px;
+
     background: var(--dor-surface);
     position: relative;
     z-index: 5;
-    border-bottom: 1px solid var(--dor-line)
+
+    border-bottom: 1px solid var(--dor-line);
 }
 
 .dor-logo {
@@ -38,169 +76,310 @@
     flex-direction: column;
     align-items: center;
     line-height: 1;
-    color: var(--dor-ink)
+    color: var(--dor-ink);
 }
 
-.dor-nav-links { display: flex; gap: 38px; color: var(--dor-ink-soft) }
-.dor-page .dor-nav-links a { font-size: 14px; transition: color .25s ease }
-.dor-page .dor-nav-links a:hover { color: var(--dor-mocha) }
+.dor-nav-links {
+    display: flex;
+    gap: 38px;
+    color: var(--dor-ink-soft);
+}
 
-/* Buttons group */
+.dor-page .dor-nav-links a {
+    font-size: 14px;
+    transition: color .25s ease;
+}
+
+.dor-page .dor-nav-links a:hover {
+    color: var(--dor-mocha);
+}
+
+/* ==========================================
+   NAVBAR ACTIONS
+========================================== */
+
 .dor-nav-actions {
     display: flex;
     align-items: center;
-    gap: 12px
+    gap: 12px;
 }
 
-/* Shared button base */
+/* Shared button */
+
 .dor-page .dor-nav-app,
 .dor-page .dor-nav-cta {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
+
     min-height: 44px;
     padding: 0 18px;
+
     border-radius: 12px;
     font-size: 14px;
     font-weight: 700;
     letter-spacing: .2px;
     line-height: 1;
     white-space: nowrap;
+
     cursor: pointer;
-    transition: background .25s ease, color .25s ease, border-color .25s ease,
-                transform .25s ease, box-shadow .25s ease
+
+    transition:
+        background .25s ease,
+        color .25s ease,
+        border-color .25s ease,
+        transform .25s ease,
+        box-shadow .25s ease;
 }
 
-.dor-nav-app-icon { flex-shrink: 0 }
-.dor-txt-short { display: none }
-.dor-nav-arrow { font-size: 15px; line-height: 1 }
+.dor-nav-app-icon {
+    flex-shrink: 0;
+}
 
-/* Download App — outline */
+.dor-txt-short {
+    display: none;
+}
+
+.dor-nav-arrow {
+    font-size: 15px;
+    line-height: 1;
+}
+
+/* Download App */
+
 .dor-page .dor-nav-app {
     color: var(--dor-mocha-deep);
     background: transparent;
-    border: 1.5px solid var(--dor-mocha)
+    border: 1.5px solid var(--dor-mocha);
 }
+
 .dor-page .dor-nav-app:hover {
     background: var(--dor-peach);
     color: var(--dor-mocha-deep);
-    transform: translateY(-2px)
+    transform: translateY(-2px);
 }
 
-/* Enquire on WhatsApp — filled (main action) */
+/* WhatsApp CTA */
+
 .dor-page .dor-nav-cta {
     color: #fff;
     background: var(--dor-mocha);
     border: 1.5px solid var(--dor-mocha);
-    box-shadow: 0 8px 20px rgba(153, 120, 96, .25)
+
+    box-shadow: 0 8px 20px rgba(153, 120, 96, .25);
 }
+
 .dor-page .dor-nav-cta:hover {
     color: #fff;
     background: var(--dor-mocha-deep);
     border-color: var(--dor-mocha-deep);
+
     transform: translateY(-2px);
-    box-shadow: 0 12px 26px rgba(122, 95, 76, .3)
+
+    box-shadow: 0 12px 26px rgba(122, 95, 76, .3);
 }
+
+/* Focus */
 
 .dor-page .dor-nav-app:focus-visible,
 .dor-page .dor-nav-cta:focus-visible {
     outline: 3px solid rgba(153, 120, 96, .35);
-    outline-offset: 2px
+    outline-offset: 2px;
 }
 
-/* Logo image */
+/* ==========================================
+   LOGO
+========================================== */
+
 .dor-page .dor-brand-logo {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+
     min-width: 0;
     width: 156px;
     max-width: 100%;
-    line-height: 1
+    line-height: 1;
 }
-.dor-page .dor-nav .dor-brand-logo { width: 158px }
+
+.dor-page .dor-nav .dor-brand-logo {
+    width: 158px;
+}
+
 .dor-page .dor-official-logo-img {
     display: block;
     width: 100%;
     height: auto;
     max-height: 66px;
+
     object-fit: contain;
-    object-position: center
+    object-position: center;
 }
 
-/* ---------- Responsive ---------- */
+/* ==========================================
+   PAGE CONTENT OFFSET
+========================================== */
+
+/* Header total desktop height = 112px */
+
+body {
+    padding-top: 112px;
+}
+
+/* ==========================================
+   TABLET
+========================================== */
 
 @media (max-width: 1000px) {
-    .dor-nav-links { gap: 22px }
+    .dor-nav-links {
+        gap: 22px;
+    }
+
     .dor-page .dor-nav-app,
-    .dor-page .dor-nav-cta { padding: 0 14px }
+    .dor-page .dor-nav-cta {
+        padding: 0 14px;
+    }
 }
 
 @media (max-width: 900px) {
-    .dor-nav-links { gap: 18px }
+    .dor-nav-links {
+        gap: 18px;
+    }
 }
 
-@media (max-width: 650px) {
-    .dor-topline span { display: none }
-    .dor-topline strong { font-size: 8px }
-    .dor-nav-links { display: none }
-}
+/* ==========================================
+   MOBILE
+========================================== */
 
-@media (max-width: 640px) {
-    .dor-page .dor-official-logo-img { max-height: 54px }
-}
-
-/* Mobile: logo left, two compact buttons right */
 @media (max-width: 760px) {
+
+    body {
+        padding-top: 94px;
+    }
+
     .dor-page .dor-topline {
         min-height: 28px;
+        height: auto;
+
         padding: 5px 5%;
+
         justify-content: center;
-        text-align: center
+        text-align: center;
+    }
+
+    .dor-topline span {
+        display: none;
+    }
+
+    .dor-page .dor-topline strong {
+        font-size: 8px;
     }
 
     .dor-page .dor-nav {
         min-height: 66px;
         height: auto;
+
         padding: 9px 5%;
-        gap: 8px
+        gap: 8px;
     }
 
-    .dor-page .dor-nav .dor-brand-logo { width: 104px }
+    .dor-nav-links {
+        display: none;
+    }
 
-    .dor-nav-actions { gap: 8px }
+    .dor-page .dor-nav .dor-brand-logo {
+        width: 104px;
+    }
+
+    .dor-page .dor-official-logo-img {
+        max-height: 54px;
+    }
+
+    .dor-nav-actions {
+        gap: 8px;
+    }
 
     .dor-page .dor-nav-app,
     .dor-page .dor-nav-cta {
         min-height: 38px;
         padding: 0 12px;
         gap: 6px;
+
         font-size: 12px;
-        border-radius: 10px
+        border-radius: 10px;
     }
 
-    .dor-txt-full { display: none }
-    .dor-txt-short { display: inline }
-    .dor-nav-arrow { font-size: 13px }
-    .dor-nav-app-icon { width: 14px; height: 14px }
+    .dor-txt-full {
+        display: none;
+    }
+
+    .dor-txt-short {
+        display: inline;
+    }
+
+    .dor-nav-arrow {
+        font-size: 13px;
+    }
+
+    .dor-nav-app-icon {
+        width: 14px;
+        height: 14px;
+    }
 }
 
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
 @media (max-width: 380px) {
-    .dor-page .dor-nav { padding: 9px 4% }
-    .dor-page .dor-nav .dor-brand-logo { width: 90px }
-    .dor-nav-actions { gap: 6px }
+
+    body {
+        padding-top: 94px;
+    }
+
+    .dor-page .dor-nav {
+        padding: 9px 4%;
+    }
+
+    .dor-page .dor-nav .dor-brand-logo {
+        width: 90px;
+    }
+
+    .dor-nav-actions {
+        gap: 6px;
+    }
 
     .dor-page .dor-nav-app,
     .dor-page .dor-nav-cta {
         min-height: 36px;
         padding: 0 10px;
-        font-size: 11px
+        font-size: 11px;
     }
 }
 
-/* Very small phones: Download becomes icon-only */
+/* ==========================================
+   VERY SMALL PHONES
+========================================== */
+
 @media (max-width: 340px) {
-    .dor-page .dor-nav-app .dor-txt-short { display: none }
-    .dor-page .dor-nav-app { padding: 0 10px }
+
+    .dor-page .dor-nav-app .dor-txt-short {
+        display: none;
+    }
+
+    .dor-page .dor-nav-app {
+        padding: 0 10px;
+    }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .dor-page .dor-nav-app,
+    .dor-page .dor-nav-cta {
+        transition: none;
+    }
 }

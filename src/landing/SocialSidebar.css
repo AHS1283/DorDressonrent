@@ -1,7 +1,7 @@
 
 /* ==========================================
    DOR SOCIAL SIDEBAR
-   Screenshot matched design
+   Desktop + Mobile Vertical Design
 ========================================== */
 
 .dor-social {
@@ -62,19 +62,19 @@
   fill: currentColor;
 }
 
-/* Instagram - Pink */
+/* Instagram */
 
 .dor-social-link.is-instagram {
   color: #e93679;
 }
 
-/* Facebook - Blue */
+/* Facebook */
 
 .dor-social-link.is-facebook {
   color: #1877f2;
 }
 
-/* WhatsApp - Green */
+/* WhatsApp */
 
 .dor-social-link.is-whatsapp {
   color: #20c96b;
@@ -109,16 +109,19 @@
   outline-offset: 4px;
 }
 
-/* Mobile responsive */
+/* Mobile responsive - Vertical layout */
 
 @media (max-width: 760px) {
   .dor-social {
-    right: 14px;
-    top: auto;
-    bottom: 18px;
-    transform: none;
+    position: fixed;
+    right: 12px;
+    top: 66%;
+    bottom: auto;
+    transform: translateY(-50%);
 
-    flex-direction: row;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     gap: 10px;
   }
 
@@ -133,7 +136,7 @@
   }
 
   .dor-social-link:hover {
-    transform: translateY(-3px);
+    transform: scale(1.06);
   }
 }
 
@@ -141,14 +144,19 @@
 
 @media (max-width: 380px) {
   .dor-social {
-    right: 10px;
-    bottom: 12px;
+    right: 8px;
+    top: 66%;
     gap: 8px;
   }
 
   .dor-social-link {
     width: 40px;
     height: 40px;
+  }
+
+  .dor-social-link svg {
+    width: 18px;
+    height: 18px;
   }
 }
 

@@ -1,5 +1,8 @@
+
 /* =========================================================
    DOR COLLECTIONS — themed to dordressonrent.com
+   Updated: Collection descriptions removed
+   Desktop / Tablet / Mobile Responsive
 ========================================================= */
 
 .dor-page .dor-collections {
@@ -22,7 +25,7 @@
 .dor-page .dor-collection-heading {
   display: flex;
   align-items: flex-end;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 35px;
   margin-bottom: 38px;
 }
@@ -40,14 +43,6 @@
   color: var(--dor-mocha);
   font-style: normal;
   font-weight: 600;
-}
-
-.dor-page .dor-collection-heading > p {
-  max-width: 390px;
-  margin: 0 0 5px;
-  color: var(--dor-muted);
-  font-size: 16px;
-  line-height: 1.7;
 }
 
 /* Four Collection Cards */
@@ -75,19 +70,17 @@
 .dor-page .dor-arch-img {
   position: absolute;
   inset: 0;
-  z-index: -2;
+  z-index: 0;
   display: block;
-  background-size: cover;
-  background-position: center 25%;
-  background-repeat: no-repeat;
-  transition: transform 0.8s cubic-bezier(.2, .8, .2, 1);
+  overflow: hidden;
 }
 
 .dor-page .dor-arch::after {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: 1;
+  pointer-events: none;
   background: linear-gradient(
     180deg,
     rgba(28, 28, 30, 0.02) 25%,
@@ -96,8 +89,29 @@
   );
 }
 
-.dor-page .dor-arch:hover .dor-arch-img {
-  transform: scale(1.07);
+/* Firebase Collection Images */
+
+.dor-page .dor-arch-img img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center 25%;
+  transition: transform 0.8s cubic-bezier(.2, .8, .2, 1);
+}
+
+.dor-page .dor-arch:hover .dor-arch-img img {
+  transform: scale(1.08);
+}
+
+.dor-page .dor-arch-placeholder {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  color: var(--dor-muted);
+  font-size: 13px;
+  background: var(--dor-peach);
 }
 
 /* Card Number */
@@ -107,6 +121,7 @@
   top: 26px;
   left: 50%;
   transform: translateX(-50%);
+  z-index: 2;
   width: 38px;
   height: 38px;
   border: 1px solid rgba(255, 255, 255, 0.7);
@@ -124,6 +139,7 @@
   left: 0;
   right: 0;
   bottom: 0;
+  z-index: 2;
   padding: 0 16px 22px;
   display: flex;
   flex-direction: column;
@@ -165,7 +181,10 @@
   font-size: 13px;
   font-weight: 700;
   color: #fff;
-  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
 }
 
 .dor-page .dor-arch:hover .dor-arch-cta {
@@ -212,6 +231,24 @@
   text-decoration: none;
 }
 
+/* Collection Status */
+
+.dor-page .dor-collection-status {
+  padding: 30px 15px;
+  text-align: center;
+  color: var(--dor-muted);
+  font-size: 14px;
+}
+
+.dor-page .dor-collection-error {
+  margin-bottom: 25px;
+  padding: 14px 18px;
+  border-radius: 8px;
+  background: #fff0ed;
+  color: #a83224;
+  font-size: 14px;
+}
+
 /* Tablet */
 
 @media (max-width: 1000px) {
@@ -256,12 +293,6 @@
   .dor-page .dor-collection-heading h2 {
     font-size: clamp(28px, 8vw, 38px);
     line-height: 1.12;
-  }
-
-  .dor-page .dor-collection-heading > p {
-    margin-top: 14px;
-    font-size: 14px;
-    line-height: 1.6;
   }
 
   .dor-page .dor-arches {
@@ -363,53 +394,4 @@
     margin-top: 45px;
     padding-top: 40px;
   }
-}
-
-/* Firebase collection images */
-
-.dor-page .dor-arch-img {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  display: block;
-  overflow: hidden;
-}
-
-.dor-page .dor-arch-img img {
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: cover;
-  object-position: center 25%;
-  transition: transform 0.8s cubic-bezier(.2, .8, .2, 1);
-}
-
-.dor-page .dor-arch:hover .dor-arch-img img {
-  transform: scale(1.08);
-}
-
-.dor-page .dor-arch-placeholder {
-  display: grid;
-  width: 100%;
-  height: 100%;
-  place-items: center;
-  color: var(--dor-muted);
-  font-size: 13px;
-  background: var(--dor-peach);
-}
-
-.dor-page .dor-collection-status {
-  padding: 30px 15px;
-  text-align: center;
-  color: var(--dor-muted);
-  font-size: 14px;
-}
-
-.dor-page .dor-collection-error {
-  margin-bottom: 25px;
-  padding: 14px 18px;
-  border-radius: 8px;
-  background: #fff0ed;
-  color: #a83224;
-  font-size: 14px;
 }

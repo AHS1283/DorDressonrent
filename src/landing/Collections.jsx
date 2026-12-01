@@ -154,12 +154,6 @@ export default function Collections() {
               <em>Her special moment.</em>
             </h2>
           </div>
-
-          <p>
-            From beautiful bridal lehengas to elegant gowns,
-            discover the perfect outfit for every celebration.
-            Explore the women's collection at <Brand />.
-          </p>
         </div>
 
         <CollectionCards
@@ -183,12 +177,6 @@ export default function Collections() {
               <em>His statement.</em>
             </h2>
           </div>
-
-          <p>
-            Make every occasion memorable with our curated
-            men's collection, featuring royal sherwanis,
-            elegant blazers, Jodhpuri outfits and classic suits.
-          </p>
         </div>
 
         <CollectionCards
@@ -215,7 +203,7 @@ export default function Collections() {
             "Hi DOR — Dress On Rent! Please share store details and available collections."
           )}
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
         >
           Find a store <span>↗</span>
         </a>

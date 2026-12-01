@@ -1,0 +1,253 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap");
+
+/* Dashboard styles .adm ke andar scoped hain.
+   Header/Footer apni website ki CSS (.dor-page) se style hote hain. */
+.adm{
+  --pearl:#f5f3f7; --surface:#ffffff; --ink:#1b1222; --muted:#7a7285; --line:#e8e3ee;
+  --plum:#2a1437; --plum-2:#4a2260; --gold:#b8924a; --gold-soft:#f3e9d3; --gold-ink:#3a2a0c;
+  --err:#a8322b; --err-bg:#fbeceb;
+  --call:#27567d; --call-bg:#e7f0f7;
+  --wa:#12824a; --wa-bg:#e2f5ea;
+  --new:#a8531c; --new-bg:#fbefe4;
+  --contacted:#27567d; --contacted-bg:#e7f0f7;
+  --converted:#1b7447; --converted-bg:#e2f5ea;
+  --closed:#615b6b; --closed-bg:#eeecf1;
+  background:var(--pearl); color:var(--ink);
+}
+.adm-main,.adm-main button,.adm-main input,.adm-main select{
+  font-family:Manrope,system-ui,sans-serif; font-size:15px; line-height:1.5;
+}
+.adm-main *{box-sizing:border-box}
+.adm-main button,.adm-main input,.adm-main select{color:inherit}
+.adm-main :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.adm-main{width:100%; max-width:1240px; margin:0 auto; padding:28px}
+
+/* ---------- hero ---------- */
+.adm-hero{
+  position:relative; overflow:hidden;
+  display:flex; flex-wrap:wrap; gap:28px 40px; align-items:center; justify-content:space-between;
+  padding:38px 40px; border-radius:20px; color:#fff; margin-bottom:24px;
+  background:
+    radial-gradient(520px 260px at 92% -10%, rgba(184,146,74,.35), transparent 70%),
+    linear-gradient(135deg, var(--plum) 0%, var(--plum-2) 100%);
+  box-shadow:0 18px 40px -22px rgba(42,20,55,.7);
+}
+.adm-hero::after{
+  content:""; position:absolute; left:40px; right:40px; bottom:0; height:2px;
+  background:linear-gradient(90deg, var(--gold), transparent 70%);
+}
+.adm-hero-text{max-width:460px}
+.adm-hero h1{
+  margin:0 0 8px; font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:44px; font-weight:600; line-height:1.05; letter-spacing:.2px; color:#fff;
+}
+.adm-hero p{margin:0 0 20px; color:rgba(255,255,255,.72); font-size:15px}
+
+/* hero buttons */
+.adm-hero-btns{display:flex; flex-wrap:wrap; gap:10px}
+.adm-btn-gold{
+  display:inline-flex; align-items:center; gap:8px; padding:10px 18px; border:0; border-radius:99px;
+  background:var(--gold); color:#fff; font-weight:700; font-size:14px; cursor:pointer;
+  font-family:Manrope,system-ui,sans-serif;
+  transition:transform .15s, filter .15s;
+}
+.adm-btn-gold:hover{transform:translateY(-1px); filter:brightness(1.08)}
+.adm-btn-ghost{
+  display:inline-flex; align-items:center; gap:8px; padding:10px 18px; border-radius:99px;
+  background:rgba(255,255,255,.1); color:#fff; border:1px solid rgba(255,255,255,.35);
+  font-weight:700; font-size:14px; cursor:pointer; transition:background .15s;
+  font-family:Manrope,system-ui,sans-serif;
+}
+.adm-btn-ghost:hover{background:rgba(255,255,255,.2)}
+.adm-btn-gold:disabled,.adm-btn-ghost:disabled{opacity:.6; cursor:default}
+
+.adm-hero-figures{display:flex; flex-wrap:wrap; gap:14px}
+.adm-hero-figures div{
+  min-width:148px; padding:16px 20px; border-radius:14px;
+  background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16);
+  backdrop-filter:blur(6px);
+}
+.adm-hero-figures b{
+  display:block; font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:46px; font-weight:600; line-height:1; color:#f1deb4;
+}
+.adm-hero-figures span{display:block; margin-top:6px; font-size:13px; color:rgba(255,255,255,.75)}
+
+/* ---------- status tabs ---------- */
+.adm-tabs{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px}
+.adm-tab{
+  display:inline-flex; align-items:center; gap:8px; padding:9px 16px; border-radius:99px;
+  border:1px solid var(--line); background:var(--surface); cursor:pointer;
+  font-weight:600; font-size:14px; transition:border-color .15s, background .15s;
+}
+.adm-tab em{
+  font-style:normal; font-size:12px; font-weight:700; padding:1px 8px; border-radius:99px;
+  background:var(--pearl); color:var(--muted);
+}
+.adm-tab:hover{border-color:var(--gold)}
+.adm-tab.active{background:var(--plum); border-color:var(--plum); color:#fff}
+.adm-tab.active em{background:var(--gold); color:#fff}
+
+.adm-dot{display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--muted)}
+.adm-d-New{background:var(--new)}
+.adm-d-Contacted{background:var(--contacted)}
+.adm-d-Converted{background:var(--converted)}
+.adm-d-Closed{background:var(--closed)}
+
+/* ---------- filters ---------- */
+.adm-tools{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:16px}
+.adm-search{
+  flex:1 1 260px; display:flex; align-items:center; gap:10px; padding:0 14px;
+  background:var(--surface); border:1px solid var(--line); border-radius:12px; color:var(--muted);
+}
+.adm-search:focus-within{border-color:var(--gold)}
+.adm-search input{flex:1; border:0; outline:0; background:transparent; padding:12px 0}
+.adm-tools select{
+  padding:12px 14px; border:1px solid var(--line); border-radius:12px; background:var(--surface); cursor:pointer;
+}
+.adm-tools select:focus{border-color:var(--gold)}
+
+/* ---------- table ---------- */
+.adm-tablewrap{
+  background:var(--surface); border:1px solid var(--line); border-radius:18px; overflow:hidden;
+  box-shadow:0 14px 34px -26px rgba(42,20,55,.5);
+}
+.adm-main table{width:100%; border-collapse:collapse}
+.adm-main th{
+  text-align:left; padding:15px 18px; font-size:12.5px; font-weight:700; color:var(--muted);
+  background:#faf8fc; border-bottom:1px solid var(--line); white-space:nowrap; letter-spacing:.2px;
+}
+.adm-main td{padding:15px 18px; border-bottom:1px solid var(--line); vertical-align:middle}
+.adm-main tbody tr{transition:background .15s}
+.adm-main tbody tr:hover{background:#fbf9fd}
+.adm-main tbody tr:last-child td{border-bottom:0}
+
+.adm-person{display:flex; align-items:center; gap:12px}
+.adm-person strong{font-weight:700}
+.adm-avatar{
+  flex:none; display:grid; place-items:center; width:42px; height:42px; border-radius:50%;
+  font-family:"Cormorant Garamond",Georgia,serif; font-size:18px; font-weight:700;
+  color:var(--gold-ink); background:linear-gradient(135deg,#f6ecd4,#e3cc9a);
+  box-shadow:inset 0 0 0 1px rgba(184,146,74,.5);
+}
+.adm-sub{color:var(--muted); font-size:13px}
+.adm-chip{
+  display:inline-block; padding:4px 12px; border-radius:99px; font-size:13px; font-weight:600;
+  background:var(--gold-soft); color:var(--gold-ink);
+}
+
+.adm-badge{
+  display:inline-flex; align-items:center; gap:7px; padding:4px 12px; border-radius:99px;
+  font-size:12.5px; font-weight:700;
+}
+.adm-s-New{background:var(--new-bg); color:var(--new)}
+.adm-s-Contacted{background:var(--contacted-bg); color:var(--contacted)}
+.adm-s-Converted{background:var(--converted-bg); color:var(--converted)}
+.adm-s-Closed{background:var(--closed-bg); color:var(--closed)}
+
+/* actions */
+.adm-actions{display:flex; gap:8px; align-items:center; flex-wrap:wrap}
+.adm-actions select{
+  padding:8px 10px; font-size:13px; border:1px solid var(--line); border-radius:10px; background:var(--surface); cursor:pointer;
+}
+.adm-icon{
+  display:inline-grid; place-items:center; width:38px; height:38px; padding:0;
+  border-radius:50%; border:0; cursor:pointer; text-decoration:none;
+  transition:transform .15s, box-shadow .15s;
+}
+.adm-icon:hover{transform:translateY(-2px); box-shadow:0 8px 16px -8px rgba(42,20,55,.5)}
+.adm-icon-call{background:var(--call-bg); color:var(--call)}
+.adm-icon-wa{background:var(--wa-bg); color:var(--wa)}
+
+.adm-empty{display:grid; gap:4px; padding:64px 16px; text-align:center; color:var(--muted)}
+.adm-empty strong{
+  font-family:"Cormorant Garamond",Georgia,serif; font-size:24px; color:var(--ink);
+}
+.adm-count{margin:14px 4px 0; color:var(--muted); font-size:13px}
+
+/* ---------- add lead modal ---------- */
+.adm-modal-backdrop{
+  position:fixed; inset:0; z-index:100001; display:grid; place-items:center; padding:20px;
+  background:rgba(27,18,34,.62); backdrop-filter:blur(3px);
+}
+.adm-modal{
+  position:relative; width:100%; max-width:460px; max-height:calc(100vh - 40px); overflow-y:auto;
+  display:grid; gap:14px; padding:30px 28px 26px;
+  background:var(--surface); color:var(--ink); border-radius:20px;
+  border-top:3px solid var(--gold);
+  box-shadow:0 30px 60px -20px rgba(27,18,34,.6);
+  font-family:Manrope,system-ui,sans-serif;
+}
+.adm-modal *{box-sizing:border-box}
+.adm-modal h2{
+  margin:0; font-family:"Cormorant Garamond",Georgia,serif; font-size:32px; font-weight:600; line-height:1.1;
+}
+.adm-modal-sub{margin:-6px 0 4px; color:var(--muted); font-size:14px}
+.adm-modal label{display:grid; gap:6px; font-size:13px; font-weight:700; color:var(--ink)}
+.adm-modal input,.adm-modal select{
+  width:100%; padding:12px 14px; font:inherit; font-size:15px; font-weight:500; color:var(--ink);
+  border:1px solid var(--line); border-radius:12px; background:var(--surface);
+}
+.adm-modal input:focus,.adm-modal select:focus{
+  outline:0; border-color:var(--gold); box-shadow:0 0 0 3px rgba(184,146,74,.2);
+}
+.adm-modal-row{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.adm-modal-error{
+  margin:0; padding:10px 12px; border-radius:10px; background:var(--err-bg);
+  color:var(--err); font-size:13px; font-weight:600;
+}
+.adm-modal-actions{display:flex; gap:10px; justify-content:flex-end; margin-top:4px}
+.adm-modal .adm-btn-ghost{background:transparent; color:var(--ink); border-color:var(--line)}
+.adm-modal .adm-btn-ghost:hover{background:var(--pearl)}
+.adm-modal-close{
+  position:absolute; top:12px; right:14px; width:34px; height:34px; border:0; border-radius:50%;
+  background:var(--pearl); color:var(--muted); font-size:22px; line-height:1; cursor:pointer;
+}
+.adm-modal-close:hover{color:var(--ink)}
+
+/* toast (.adm ke bahar hai, isliye seedha rang) */
+.adm-toast{
+  position:fixed; bottom:22px; left:50%; transform:translateX(-50%); z-index:100002;
+  background:#2a1437; color:#fff; padding:11px 20px; border-radius:99px; font-size:14px;
+  font-family:Manrope,system-ui,sans-serif;
+  border:1px solid #b8924a; box-shadow:0 12px 28px -12px rgba(0,0,0,.5);
+}
+
+/* ---------- mobile: rows become cards ---------- */
+@media (max-width:760px){
+  .adm-main{padding:16px}
+  .adm-hero{padding:26px 22px; border-radius:16px}
+  .adm-hero h1{font-size:34px}
+  .adm-hero::after{left:22px; right:22px}
+  .adm-hero-figures{width:100%}
+  .adm-hero-figures div{flex:1 1 calc(50% - 7px); min-width:0}
+  .adm-tabs{flex-wrap:nowrap; overflow-x:auto; padding-bottom:4px}
+  .adm-tab{flex:none}
+
+  .adm-tablewrap{background:transparent; border:0; box-shadow:none; overflow:visible}
+  .adm-main table,.adm-main tbody,.adm-main tr,.adm-main td{display:block; width:100%}
+  .adm-main thead{display:none}
+  .adm-main tbody tr{
+    background:var(--surface); border:1px solid var(--line); border-radius:16px;
+    margin-bottom:12px; padding:8px 0; box-shadow:0 10px 24px -20px rgba(42,20,55,.6);
+  }
+  .adm-main td{
+    display:flex; justify-content:space-between; align-items:center; gap:12px;
+    padding:9px 18px; border-bottom:0; text-align:right;
+  }
+  .adm-main td::before{
+    content:attr(data-label); color:var(--muted); font-size:12px; font-weight:700; text-align:left;
+  }
+  .adm-main td[data-label="Customer"]::before,
+  .adm-main td[data-label="Actions"]::before{content:""}
+  .adm-main td[data-label="Customer"]{justify-content:flex-start; text-align:left}
+  .adm-main td[data-label="Actions"]{padding-top:14px; border-top:1px solid var(--line); margin-top:6px}
+  .adm-actions{width:100%; justify-content:space-between}
+}
+
+@media (max-width:520px){
+  .adm-modal{padding:26px 20px 22px}
+  .adm-modal-row{grid-template-columns:1fr}
+  .adm-modal-actions{flex-direction:column-reverse}
+  .adm-modal-actions button{width:100%; justify-content:center}
+}
